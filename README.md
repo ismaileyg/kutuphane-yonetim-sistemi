@@ -1,72 +1,116 @@
-# Kütüphane Yönetim Sistemi
+#  Kütüphane Yönetim Sistemi
 
-Modern arayüze sahip, API tabanlı geliştirilmiş bir Kütüphane Yönetim Sistemi projesidir.  
-Bu proje, Bilgisayar Programcılığı bölümü “Bilgisayar Çalışmaları ve Proje” final ödevi kapsamında geliştirilmiştir.
+Modern arayüze sahip, API tabanlı geliştirilmiş bir **Kütüphane Yönetim Sistemi** projesidir.
 
----
-
-# Proje Amacı
-
-Bu projenin amacı:
-
-- Kütüphane işlemlerini dijital ortama taşımak
-- Kitap ve üye yönetimini kolaylaştırmak
-- API mimarisi kullanarak frontend-backend haberleşmesini sağlamak
-- Veritabanı ile veri kalıcılığı oluşturmak
-- CRUD işlemlerini gerçek bir sistem üzerinde uygulamaktır.
+Bu proje, **Bilgisayar Programcılığı** bölümü **Bilgisayar Çalışmaları ve Proje** dersi final ödevi kapsamında geliştirilmiştir.
 
 ---
 
-# Kullanılan Teknolojiler
+##  Proje Amacı
 
-## Backend
-- Python
-- Flask
-- Flask SQLAlchemy
-- Flask CORS
+Bu projenin amacı;
 
-## Frontend
-- HTML5
-- CSS3
-- JavaScript
+* Kütüphane işlemlerini dijital ortama taşımak
+* Kitap ve üye yönetimini kolaylaştırmak
+* API mimarisi kullanarak Frontend-Backend haberleşmesini sağlamak
+* Veritabanı ile veri kalıcılığı oluşturmak
+* CRUD işlemlerini gerçek bir sistem üzerinde uygulamak
 
-## Veritabanı
-- PostgreSQL
+---
 
-## Grafik Sistemi
-- Chart.js
+## Kullanılan Teknolojiler
 
+### Backend
 
-## Gereksinimler
+* Python 3.12+
+* Flask
+* Flask SQLAlchemy
+* Flask CORS
+* Flask JWT Extended (JWT Authentication)
+* Jinja2 Render Template
 
-* Python 3.14
-* PostgreSQL 17+
-* Flask 3.1.3
+### Frontend
 
-## Kurulum
+* HTML5
+* CSS3
+* JavaScript
 
-pip install -r requirements.txt
+### Veritabanı
 
-PostgreSQL üzerinde:
+* PostgreSQL
 
-kutuphane_db
+### Grafik Sistemi
 
-isimli veritabanı oluşturulmalıdır.
+* Chart.js
 
-## Çalıştırma
+---
 
-cd backend
+##  Kimlik Doğrulama ve Yetkilendirme
 
-python app.py
+Sistem içerisinde JWT (JSON Web Token) tabanlı giriş sistemi bulunmaktadır.
 
-Uygulama:
+### Admin Yetkileri
 
-http://127.0.0.1:5000
+* Kitap ekleme
+* Kitap silme
+* Kitap güncelleme
+* Üye ekleme
+* Üye silme
+* Ödünç verme
+* Kitap teslim alma
 
-adresinde çalışacaktır.
+### Kullanıcı Yetkileri
 
+* Kitap görüntüleme
+* Kitap arama
+* Grafik görüntüleme
 
-# Proje Yapısı
+---
+
+##  Özellikler
+
+### Kitap Yönetimi
+
+* Kitap ekleme
+* Kitap listeleme
+* Kitap güncelleme
+* Kitap silme
+* Kitap arama
+
+###  Üye Yönetimi
+
+* Üye ekleme
+* Üye listeleme
+* Üye güncelleme
+* Üye silme
+
+###  Ödünç Sistemi
+
+* Kitap ödünç verme
+* Kitap teslim alma
+* Stok kontrolü
+* Aktif işlem takibi
+
+###  Dashboard
+
+* Toplam kitap sayısı
+* Toplam üye sayısı
+* Aktif ödünç sayısı
+* Stokta olmayan kitaplar
+* Grafik sistemi
+
+###  Modern Arayüz
+
+* Dark Mode tasarım
+* Sidebar menü
+* Responsive yapı
+* Hover efektleri
+* Modern kart sistemi
+* Modal popup sistemi
+
+---
+
+##  Proje Yapısı
 
 ```bash
 kutuphane-yonetim-sistemi/
@@ -80,264 +124,211 @@ kutuphane-yonetim-sistemi/
 │   ├── style.css
 │   └── script.js
 │
+├── png/
+│   └── ekran_goruntuleri
+│
 ├── kutup.backup
 └── README.md
-  Kurulum Adımları
-1. Projeyi İndir
-git clone PROJE_LINKI
+```
+
+---
+
+##  Gereksinimler
+
+* Python 3.12+
+* PostgreSQL 17+
+* Flask 3+
+
+---
+
+##  Kurulum
+
+### 1. Projeyi Klonlayın
+
+```bash
+git clone REPOSITORY_LINKI
+```
 
 veya ZIP olarak indiriniz.
 
-2. Backend Klasörüne Girin
+### 2. Backend klasörüne girin
+
+```bash
 cd backend
-3. Virtual Environment Oluşturun
+```
+
+### 3. Sanal ortam oluşturun
+
+```bash
 python -m venv venv
-4. Virtual Environment Aktifleştirin
-Windows
+```
+
+### 4. Sanal ortamı aktifleştirin
+
+Windows:
+
+```bash
 venv\Scripts\activate
-5. Gerekli Paketleri Kurun
+```
+
+### 5. Gerekli paketleri kurun
+
+```bash
 pip install -r requirements.txt
-6. PostgreSQL Veritabanını Oluşturun
+```
 
-PostgreSQL üzerinde:
+### 6. PostgreSQL Veritabanını Oluşturun
 
+```sql
 CREATE DATABASE kutuphane_db;
+```
 
-komutunu çalıştırın.
+### 7. Veritabanı bağlantısını düzenleyin
 
-7. Veritabanı Bağlantısını Düzenleyin
+`app.py` içerisindeki:
 
-app.py içerisindeki:
-
+```python
 app.config['SQLALCHEMY_DATABASE_URI']
+```
 
-kısmını kendi PostgreSQL kullanıcı bilgileriniz ile güncelleyin.
+kısmını kendi PostgreSQL bilgileriniz ile güncelleyin.
 
 Örnek:
 
+```text
 postgresql://postgres:1234@localhost/kutuphane_db
-8. Backend'i Başlatın
+```
+
+---
+
+##  Uygulamayı Çalıştırma
+
+Backend klasöründe:
+
+```bash
 python app.py
+```
 
 Başarılı çalışırsa:
 
+```text
 Running on http://127.0.0.1:5000
+```
 
 çıktısı görünür.
 
-9. Frontend'i Açın
+Frontend için:
 
+```text
 frontend/index.html
+```
 
-dosyasını tarayıcıda açın.
+dosyasını tarayıcıda açın veya VS Code Live Server kullanın.
 
-veya VS Code Live Server kullanın.
+---
 
-Giriş Sistemi
+##  API Endpointleri
 
-Sistem içerisinde rol tabanlı giriş sistemi bulunmaktadır.
+### Books API
 
-Admin Yetkileri
-Kitap ekleme
-Kitap silme
-Kitap güncelleme
-Üye ekleme
-Üye silme
-Ödünç verme
-Kitap teslim alma
-Kullanıcı Yetkileri
-Kitap görüntüleme
-Kitap arama
-Grafik görüntüleme
+| Method | Endpoint        | Açıklama            |
+| ------ | --------------- | ------------------- |
+| GET    | /api/books      | Tüm kitapları getir |
+| POST   | /api/books      | Yeni kitap ekle     |
+| PUT    | /api/books/<id> | Kitap güncelle      |
+| DELETE | /api/books/<id> | Kitap sil           |
 
-Özellikler
+### Members API
 
-Kitap Yönetimi
-Kitap ekleme
-Kitap listeleme
-Kitap güncelleme
-Kitap silme
-Kitap arama
+| Method | Endpoint          | Açıklama          |
+| ------ | ----------------- | ----------------- |
+| GET    | /api/members      | Tüm üyeleri getir |
+| POST   | /api/members      | Yeni üye ekle     |
+| PUT    | /api/members/<id> | Üye güncelle      |
+| DELETE | /api/members/<id> | Üye sil           |
 
-Üye Yönetimi
-Üye ekleme
-Üye listeleme
-Üye silme
-Üye güncelleme
+### Borrow API
 
-Ödünç Sistemi
-Kitap ödünç verme
-Kitap teslim alma
-Stok kontrolü
-Aktif işlem takibi
+| Method | Endpoint                 | Açıklama            |
+| ------ | ------------------------ | ------------------- |
+| GET    | /api/borrows             | Tüm ödünç işlemleri |
+| POST   | /api/borrows             | Yeni ödünç işlemi   |
+| PUT    | /api/borrows/<id>/return | Kitap teslim işlemi |
 
-Dashboard
-Toplam kitap sayısı
-Toplam üye sayısı
-Aktif ödünç sayısı
-Stokta olmayan kitaplar
-Grafik sistemi
+### Login API
 
-Modern Arayüz
-Dark Mode tasarım
-Sidebar menü
-Responsive yapı
-Hover efektleri
-Modern kart sistemi
-Modal popup sistemi
+| Method | Endpoint   | Açıklama               |
+| ------ | ---------- | ---------------------- |
+| POST   | /api/login | Kullanıcı giriş işlemi |
 
-API Endpointleri
-Books
-Method	Endpoint	Açıklama
-GET	/api/books	Tüm kitapları getir
-POST	/api/books	Yeni kitap ekle
-PUT	/api/books/id	Kitap güncelle
-DELETE	/api/books/id	Kitap sil
+---
 
-Members
-Method	Endpoint	Açıklama
-GET	/api/members	Tüm üyeleri getir
-POST	/api/members	Yeni üye ekle
-PUT	/api/members/id	Üye güncelle
-DELETE	/api/members/id	Üye sil
+## 🗄 Veritabanı Yapısı
 
-Borrow Transactions
-Method	Endpoint	Açıklama
-GET	/api/borrows	Tüm ödünç işlemleri
-POST	/api/borrows	Yeni ödünç işlemi
-PUT	/api/borrows/id/return	Kitap teslim işlemi
+### books
 
-Login
-Method	Endpoint	Açıklama
-POST	/api/login	Kullanıcı giriş işlemi
+* id
+* title
+* author
+* category
+* stock
 
----Veritabanı Yapısı---
+### members
 
-Projede PostgreSQL kullanılmaktadır.
+* id
+* full_name
+* school_number
+* phone
+* email
 
-Tablolar
-books
-id
-title
-author
-category
-stock
-members
-id
-full_name
-school_number
-phone
-email
-borrow_transactions
-id
-member_id
-book_id
-borrow_date
-return_date
-status
+### borrow_transactions
 
+* id
+* member_id
+* book_id
+* borrow_date
+* return_date
+* status
 
----Hata Yönetimi---
+---
 
-Sistem içerisinde:
+## 🛡 Hata Yönetimi
 
-Boş alan kontrolü
-Aynı okul numarası kontrolü
-Stok kontrolü
-Hatalı giriş kontrolü
-HTTP status kodları
-Validation işlemleri
-JWT koruma
-Render Template
+* Boş alan kontrolü
+* Aynı okul numarası kontrolü
+* Stok kontrolü
+* Hatalı giriş kontrolü
+* HTTP Status Code kullanımı
+* Validation işlemleri
+* JWT koruma
+* Render Template desteği
 
-uygulanmıştır.
+---
 
-------Ekran Görüntüleri---------
+## 📷 Ekran Görüntüleri
 
 ![Login](png/loginbp.png)
+
 ![Dashboard](png/adminbp.png)
+
 ![Dashboard](png/admi2nbp.png)
+
 ![Dashboard](png/admin3bp.png)
+
 ![Dashboard](png/admin4bp.png)
-![Dashboard](png/kullanicibp.png)
-![Dashboard](png/kullanici2bp.png)
-![Endpoint](png/kitaplarendpoint.png)
-![Endpoint](png/oduncendpoint_.png)
-![Endpoint](png/uyelerendpoint_.png)
 
-------------Endpointler-------------
-##Books API
+![Kullanıcı](png/kullanicibp.png)
 
-GET /api/books
-http://127.0.0.1:5000/api/books
+![Kullanıcı](png/kullanici2bp.png)
 
-Kitap ekle
-POST /api/books
-http://127.0.0.1:5000/api/books
+---
 
-Kitap güncelle
-PUT /api/books/<id>
-http://127.0.0.1:5000/api/books/1
+## 👨‍💻 Geliştiriciler
 
-Kitap sil
-DELETE /api/books/<id>
-http://127.0.0.1:5000/api/books/1
+* İsmail Eyioğlu
+* Şerif Efe Yörük
+* Muhammet Ahmet Küçük
 
-
-##Members API
-
-Tüm üyeleri getir
-GET /api/members
-http://127.0.0.1:5000/api/members
-
-Üye ekle
-POST /api/members
-http://127.0.0.1:5000/api/members
-
-Üye güncelle
-PUT /api/members/<id>
-http://127.0.0.1:5000/api/members/1
-
-Üye sil
-DELETE /api/members/<id>
-http://127.0.0.1:5000/api/members/1
-
-##Borrow API
-
-Tüm ödünç işlemlerini getir
-GET /api/borrows
-http://127.0.0.1:5000/api/borrows
-
-Yeni ödünç işlemi oluştur
-POST /api/borrows
-http://127.0.0.1:5000/api/borrows
-
-Kitabı teslim et
-PUT /api/borrows/<id>/return
-http://127.0.0.1:5000/api/borrows/1/return
-
-##Login API
-
-Giriş yap
-POST /api/login
-http://127.0.0.1:5000/api/login
-
-##Dashboards
-http://127.0.0.1:5500/frontend/index.html
-
-
-
-
-
--------Geliştiriciler-------
-
-Ad Soyad: İsmail Eyioğlu
-Ad Soyad: Şerif Efe Yörük
-Ad Soyad: Muhammet Ahmet Küçük
-
-Bölüm: Bilgisayar Programcılığı
-
-Ders: Bilgisayar Çalışmaları ve Proje
-
-Yıl: 2026
-
+**Bölüm:** Bilgisayar Programcılığı
+**Ders:** Bilgisayar Çalışmaları ve Proje
+**Yıl:** 2026
